@@ -1,0 +1,16 @@
+<!doctype html><meta charset='utf-8'><title>Verificador de imágenes</title>
+<body style='font-family:system-ui;padding:18px'><h1>Juandi – Verificador</h1>
+<p>Si alguna fila muestra <b>ERROR</b>, el archivo no está o el nombre no coincide.</p>
+<table cellpadding='8' style='border-collapse:collapse'>
+<tr><th>Archivo</th><th>Estado</th><th>Vista</th></tr>
+<script>
+const files = ["cocora.jpg","filandia-recua.jpg","recuca.jpg","termales.jpg","balsaje.jpg","parque_cafe.jpg","panaca.jpg","arrieros.jpg","parque_acuatico.jpg","logo_hotel_montecarlo.png","recua_logo.png"];
+document.write(files.map(f=>`
+<tr>
+<td><code>${f}</code></td>
+<td class="s">Cargando…</td>
+<td><img src="${f}" style="max-width:360px;border:1px solid #ddd;border-radius:10px" onload="this.parentNode.previousElementSibling.innerHTML='<b style=\'color:#0a7e07\'>OK</b>'" onerror="this.parentNode.previousElementSibling.innerHTML='<b style=\'color:#c81414\'>ERROR</b>'"></td>
+</tr>`).join(""));
+</script>
+</table>
+</body>
